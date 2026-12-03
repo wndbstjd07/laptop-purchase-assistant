@@ -88,14 +88,27 @@ def assess(df,mae):
     print('\n선택한 비교 기준 모델:'); show(row)
     paid=number('실제 판매가를 만원 단위로 입력 (예: 120): ')*10000/RATE
     ref=row.predicted; diff=(paid/ref-1)*100
-    print(f'\nAI 예상 가격: {money(ref)}')
+    print('\n====== 가격 비교 결과 ======')
+    print(f'AI 예상 가격: {money(ref)}')
     print(f'실제 판매가: {money(paid)}')
-    print(f'가격 차이: {diff:+.1f}% ({money(abs(paid-ref))})')
+    if paid > ref:
+        print(f'가격 차이: AI 예상가보다 {money(paid-ref)} 비쌈 (+{diff:.1f}%)')
+    elif paid < ref:
+        print(f'가격 차이: AI 예상가보다 {money(ref-paid)} 저렴 ({diff:.1f}%)')
+    else:
+        print('가격 차이: 없음 (0.0만원, 0.0%)')
     tolerance=max(.1*ref,mae)
-    if abs(paid-ref)<=tolerance: label='적정 가격대'
-    elif paid>ref: label='비싼 편'
-    else: label='저렴한 편'
-    print(f'판정: {label} (허용 오차 ±{money(tolerance)})')
+    if abs(paid-ref)<=tolerance:
+        label='적정 가격대'
+        reason='AI 예상가와 허용 오차 범위 안입니다.'
+    elif paid>ref:
+        label='비싼 편'
+        reason='AI 예상가보다 높고 허용 오차를 초과했습니다.'
+    else:
+        label='저렴한 편'
+        reason='AI 예상가보다 낮고 허용 오차를 초과했습니다.'
+    print(f'판정: {label} — {reason}')
+    print(f'참고 허용 오차: ±{money(tolerance)}')
     print('※ 과거 인도 가격 기준. 국내 시세와 제품 상태는 미반영.')
 
 def short_model(value):
