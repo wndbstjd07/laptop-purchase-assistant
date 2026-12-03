@@ -1,0 +1,30 @@
+{
+  "raw_rows": 992,
+  "clean_rows": 992,
+  "train_rows": 789,
+  "test_rows": 203,
+  "models": {
+    "Ridge": {
+      "cv_r2": 0.9151991193445522
+    },
+    "RandomForest": {
+      "cv_r2": 0.9095064663714933
+    },
+    "ExtraTrees": {
+      "cv_r2": 0.9148857903879108
+    },
+    "GradientBoosting": {
+      "cv_r2": 0.9207671635614079
+    },
+    "GradientBoosting_tuned": {
+      "cv_r2": 0.9222733945120223
+    }
+  },
+  "selected": "GradientBoosting_tuned",
+  "test_r2": 0.9298051039550823,
+  "test_mae_inr": 11751.570892282316,
+  "test_rmse_inr": 19676.127354074346,
+  "price_min_inr": 12490.0,
+  "price_median_inr": 67990.0,
+  "price_max_inr": 605990.0
+}
