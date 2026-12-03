@@ -129,7 +129,10 @@ def recommend(df):
     budget=number('최대 예산 (만원 단위, 예: 120): ')*10000/RATE
     pool=candidates(df,p)
     pool=pool[pool.price<=budget].copy()
-    if pool.empty: print('예산과 용도에 맞는 제품이 없습니다.'); return
+    if pool.empty:
+        print('예산과 용도에 맞는 제품이 없습니다.')
+        print('예산을 높이거나 다른 용도를 선택해 다시 검색해 보세요.')
+        return
     pool['ratio']=pool.price/pool.predicted
     pool=pool.sort_values(['ratio','price']).drop_duplicates('model').head(3)
     print(f'\n====== {p[0]}용 노트북 추천 ======')
