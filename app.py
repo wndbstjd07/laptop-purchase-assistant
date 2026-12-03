@@ -62,6 +62,8 @@ def estimate(df):
     if pool.empty: print('조건에 맞는 데이터가 없습니다.'); return
     q=pool.predicted.quantile([.25,.5,.75])
     print('\n====== 예산 안내 ======')
+    print(f'선택한 사용 목적: {name}')
+    print(f'권장 사양: RAM {ram}GB 이상 / SSD {ssd}GB 이상')
     print(f'최소 예산: {money(q.iloc[0])}')
     print('  조건에 맞는 제품 중 비교적 저렴한 가격대를 참고한 금액입니다.')
     print(f'권장 예산: {money(q.iloc[2])}')
